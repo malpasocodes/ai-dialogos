@@ -294,3 +294,16 @@ Reasons that would tip toward doing it:
 - An upstream dep (e.g., shadcn primitives) pins to a newer peer.
 
 Otherwise, this is a **quarterly maintenance task**, not an urgent one.
+
+---
+
+## Status (December 2026)
+
+Done on branch `upgrade/astro-7`, together rather than one at a time, to clear the npm audit findings (critical Vite and high Zod advisories in the Astro 5 tree):
+
+- `astro` 5.18 → 7.5, `@astrojs/netlify` 6.6 → 8.2, `@astrojs/react` 4.4 → 7.1, `@clerk/astro` 2.17 → 4.2.
+- `@astrojs/tailwind` removed (no Astro 7 support). Tailwind 3 keeps running through the existing `postcss.config.js`; the Tailwind 4 migration (section 3) is still open.
+- `compressHTML: true` pinned, since Astro 7's default (`'jsx'`) can drop whitespace between inline elements.
+- Empty legacy `src/content/config.ts` deleted (Astro 6 removed legacy collections).
+- Netlify `NODE_VERSION` raised from 20 to 24 (Astro 6+ needs Node 22.12+).
+- `lucide-react` 1.x (section 1) is still open.

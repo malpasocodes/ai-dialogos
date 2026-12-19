@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-Site for **AI-Dialogos** (ai-dialogos.com), a podcast and essay series on AI for leaders; it also presents the **AI Essentials for Leaders** book series (De Gruyter Brill). The homepage leads with AI-Dialogos, with the book series as a secondary section. Astro 5 in SSR (`output: 'server'`) deployed to Netlify, with a small admin surface backed by Neon Postgres. Most pages are `prerender: true`; dynamic surface is the guests list, the admin pages, and a few API routes.
+Site for **AI-Dialogos** (ai-dialogos.com), a podcast and essay series on AI for leaders; it also presents the **AI Essentials for Leaders** book series (De Gruyter Brill). The homepage leads with AI-Dialogos, with the book series as a secondary section. Astro 7 in SSR (`output: 'server'`) deployed to Netlify, with a small admin surface backed by Neon Postgres. Most pages are `prerender: true`; dynamic surface is the guests list, the admin pages, and a few API routes.
 
 ## Commands
 
@@ -39,7 +39,7 @@ Path alias: `@/*` → `src/*` (tsconfig strict).
 ### Rendering model
 - `astro.config.mjs` sets `output: 'server'` with the Netlify adapter. Public marketing pages are marked `prerender: true` individually; anything that reads the DB or `Astro.locals.auth()` runs at request time.
 - React islands are mounted explicitly: `client:load` for nav/theming, `client:only="react"` for Clerk's `UserButton` (Clerk components must not SSR).
-- Tailwind via `@astrojs/tailwind` with `applyBaseStyles: false` — base styles live in `src/styles/global.css`. Theming is CSS-variable-driven with four themes (`dark | light | emerald | ocean`) selected via `data-theme` on the root.
+- Tailwind 3 runs through `postcss.config.js` (the `@astrojs/tailwind` integration does not support Astro 7) — base styles live in `src/styles/global.css`. Theming is CSS-variable-driven with four themes (`dark | light | emerald | ocean`) selected via `data-theme` on the root.
 
 ### Auth (Clerk)
 - `src/middleware.ts` is just `clerkMiddleware()` — **required**, without it `Astro.locals.auth()` is undefined on Netlify.
