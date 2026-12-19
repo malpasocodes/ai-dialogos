@@ -16,8 +16,12 @@ export const GET: APIRoute = async () => {
       headers: { 'Content-Type': 'application/json' },
     });
   } catch (err) {
-    const message = err instanceof Error ? err.message : 'Unknown error';
-    return new Response(JSON.stringify({ error: message }), { status: 500 });
+    // Public endpoint: keep database details in the server log, not the response.
+    console.error('GET /api/guests failed:', err);
+    return new Response(JSON.stringify({ error: 'Failed to load guests' }), {
+      status: 500,
+      headers: { 'Content-Type': 'application/json' },
+    });
   }
 };
 

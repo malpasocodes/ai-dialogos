@@ -60,10 +60,19 @@ import Layout from '../layouts/Layout.astro';
       items.forEach((item) => {
         const li = document.createElement('li');
         li.className = 'card space-y-3';
-        li.innerHTML = `
-          <a href="${item.url}" class="block text-lg font-semibold text-foreground transition hover:text-primary">${item.meta?.title ?? item.url}</a>
-          ${item.excerpt ? `<p class="text-sm leading-relaxed text-muted-foreground">${item.excerpt}</p>` : ''}
-        `;
+        const link = document.createElement('a');
+        link.href = item.url;
+        link.className = 'block text-lg font-semibold text-foreground transition hover:text-primary';
+        // Title is set as text so any markup in it is shown, not run.
+        link.textContent = item.meta?.title ?? item.url;
+        li.appendChild(link);
+        if (item.excerpt) {
+          // Pagefind escapes excerpt text itself and adds only <mark> highlights.
+          const excerpt = document.createElement('p');
+          excerpt.className = 'text-sm leading-relaxed text-muted-foreground';
+          excerpt.innerHTML = item.excerpt;
+          li.appendChild(excerpt);
+        }
         fragment.appendChild(li);
       });
       resultsList.appendChild(fragment);
